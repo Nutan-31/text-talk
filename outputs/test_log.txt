@@ -1,0 +1,17 @@
+PASS templates cover all 77 intents missing=[] extra=[]
+PASS clear query -> lost_or_stolen_card got lost_or_stolen_card (0.70)
+PASS reply was sent to TTS 
+PASS empty transcript handled Sorry, I did not catch that. Could you say it again?
+PASS out-of-domain rejected: 'what is the weather like in paris' conf=0.21, reply='Sorry, I can only help with banking questions such as cards,...'
+PASS out-of-domain rejected: 'banana helicopter purple' conf=0.07, reply='Sorry, I can only help with banking questions such as cards,...'
+PASS out-of-domain rejected: 'play some music' conf=0.11, reply='Sorry, I can only help with banking questions such as cards,...'
+
+Accuracy through the full pipeline (3,080 held-out queries):
+  simulated word error rate -> accuracy | answered | accuracy on answered
+     0% -> 0.891 | 0.949 | 0.938
+     5% -> 0.873 | 0.935 | 0.933
+    10% -> 0.848 | 0.923 | 0.919
+    20% -> 0.800 | 0.900 | 0.888
+    30% -> 0.744 | 0.858 | 0.867
+
+7/7 checks passed

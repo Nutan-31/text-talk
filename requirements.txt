@@ -1,0 +1,8 @@
+scikit-learn>=1.5
+pandas
+numpy
+joblib
+matplotlib
+faster-whisper
+pyttsx3
+sounddevice

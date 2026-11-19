@@ -1,0 +1,138 @@
+{
+  "chosen_model": "Logistic Regression (word+char)",
+  "cv_table": [
+    {
+      "model": "Logistic Regression (word+char)",
+      "cv_accuracy": 0.9005,
+      "cv_acc_std": 0.003,
+      "cv_macro_f1": 0.9004,
+      "cv_seconds": 58.2189
+    },
+    {
+      "model": "Linear SVM (word+char)",
+      "cv_accuracy": 0.9016,
+      "cv_acc_std": 0.0019,
+      "cv_macro_f1": 0.9001,
+      "cv_seconds": 8.456
+    },
+    {
+      "model": "Linear SVM (word tf-idf)",
+      "cv_accuracy": 0.8802,
+      "cv_acc_std": 0.0037,
+      "cv_macro_f1": 0.8783,
+      "cv_seconds": 2.0279
+    },
+    {
+      "model": "Complement NB (word tf-idf)",
+      "cv_accuracy": 0.7699,
+      "cv_acc_std": 0.0053,
+      "cv_macro_f1": 0.7581,
+      "cv_seconds": 1.5213
+    }
+  ],
+  "test_all_candidates": {
+    "Complement NB (word tf-idf)": {
+      "test_accuracy": 0.7948051948051948,
+      "test_macro_f1": 0.7899297203400257
+    },
+    "Linear SVM (word tf-idf)": {
+      "test_accuracy": 0.8938311688311689,
+      "test_macro_f1": 0.893986146593401
+    },
+    "Logistic Regression (word+char)": {
+      "test_accuracy": 0.9146103896103897,
+      "test_macro_f1": 0.914800435280838
+    },
+    "Linear SVM (word+char)": {
+      "test_accuracy": 0.9116883116883117,
+      "test_macro_f1": 0.9117290552633712
+    }
+  },
+  "final_test_accuracy": 0.9146103896103897,
+  "final_test_macro_f1": 0.914800435280838,
+  "threshold_tradeoff": [
+    {
+      "threshold": 0.0,
+      "coverage": 1.0,
+      "accuracy_on_answered": 0.9146103896103897
+    },
+    {
+      "threshold": 0.2,
+      "coverage": 0.990909090909091,
+      "accuracy_on_answered": 0.919397116644823
+    },
+    {
+      "threshold": 0.3,
+      "coverage": 0.9733766233766233,
+      "accuracy_on_answered": 0.9276184122748499
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.948051948051948,
+      "accuracy_on_answered": 0.9417808219178082
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.9201298701298701,
+      "accuracy_on_answered": 0.9513055751587862
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.8811688311688312,
+      "accuracy_on_answered": 0.9668386145910096
+    }
+  ],
+  "latency_ms": 1.3484609127044678,
+  "top_confusions": [
+    {
+      "count": 5,
+      "true": "pending_top_up",
+      "pred": "top_up_failed"
+    },
+    {
+      "count": 4,
+      "true": "top_up_failed",
+      "pred": "top_up_reverted"
+    },
+    {
+      "count": 4,
+      "true": "balance_not_updated_after_bank_transfer",
+      "pred": "transfer_not_received_by_recipient"
+    },
+    {
+      "count": 4,
+      "true": "balance_not_updated_after_bank_transfer",
+      "pred": "pending_transfer"
+    },
+    {
+      "count": 3,
+      "true": "why_verify_identity",
+      "pred": "unable_to_verify_identity"
+    },
+    {
+      "count": 3,
+      "true": "virtual_card_not_working",
+      "pred": "get_disposable_virtual_card"
+    },
+    {
+      "count": 3,
+      "true": "unable_to_verify_identity",
+      "pred": "why_verify_identity"
+    },
+    {
+      "count": 3,
+      "true": "transfer_timing",
+      "pred": "balance_not_updated_after_bank_transfer"
+    },
+    {
+      "count": 3,
+      "true": "top_up_reverted",
+      "pred": "top_up_failed"
+    },
+    {
+      "count": 3,
+      "true": "pin_blocked",
+      "pred": "card_not_working"
+    }
+  ]
+}

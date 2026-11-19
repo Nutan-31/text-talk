@@ -1,0 +1,38 @@
+train shape: (10003, 2) | test shape: (3080, 2)
+missing values (train): 0
+duplicate texts (train): 0
+n classes (train/test): 77 77
+classes only in test: set()
+
+class balance (train): min=35 max=187 mean=129.9 median=127 std=32.9
+imbalance ratio max/min: 5.3
+smallest classes:
+ category
+lost_or_stolen_card         82
+card_swallowed              61
+card_acceptance             59
+virtual_card_not_working    41
+contactless_not_working     35
+largest classes:
+ category
+card_payment_fee_charged                            187
+direct_debit_payment_not_recognised                 182
+balance_not_updated_after_cheque_or_cash_deposit    181
+wrong_amount_of_cash_received                       180
+cash_withdrawal_charge                              177
+
+words per query:
+ count    10003.00
+mean        11.95
+std          7.89
+min          2.00
+25%          7.00
+50%         10.00
+75%         13.00
+max         79.00
+share of queries > 30 words: 4.36%
+
+test per-class count: min=40 max=40
+exact text overlap train/test: 0
+
+saved plots to outputs

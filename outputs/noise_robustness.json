@@ -1,0 +1,27 @@
+{
+  "0.0": {
+    "accuracy_overall": 0.8909090909090909,
+    "answered": 0.9493506493506494,
+    "accuracy_when_answered": 0.9384404924760602
+  },
+  "0.05": {
+    "accuracy_overall": 0.8727272727272727,
+    "answered": 0.9353896103896104,
+    "accuracy_when_answered": 0.9330093717459216
+  },
+  "0.1": {
+    "accuracy_overall": 0.8483766233766233,
+    "answered": 0.9233766233766234,
+    "accuracy_when_answered": 0.9187763713080169
+  },
+  "0.2": {
+    "accuracy_overall": 0.7996753246753247,
+    "answered": 0.9003246753246753,
+    "accuracy_when_answered": 0.8882077172737107
+  },
+  "0.3": {
+    "accuracy_overall": 0.7441558441558441,
+    "answered": 0.8581168831168832,
+    "accuracy_when_answered": 0.8671963677639046
+  }
+}
