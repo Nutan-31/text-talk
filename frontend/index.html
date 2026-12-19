@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TextTalk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <a class="brand" href="#assistant" aria-label="TextTalk assistant">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span>
+        </span>
+        <span>TextTalk</span>
+      </a>
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#assistant">Assistant</a>
+        <a href="#conversation">Conversation</a>
+      </nav>
+      <div class="voice-status" aria-label="Assistant available">
+        <span class="voice-status-dot"></span>
+        <span>Assistant ready</span>
+      </div>
+    </header>
+
+    <main id="assistant" class="assistant-layout">
+      <section class="intro-panel" aria-labelledby="page-heading">
+        <div class="intro-copy">
+          <p class="eyebrow">Personal banking assistant</p>
+          <h1 id="page-heading">Ask your bank,<br><em>out loud.</em></h1>
+          <p class="intro-lead">Type or speak naturally. TextTalk understands your question and replies in plain language.</p>
+        </div>
+        <div class="landscape" aria-hidden="true">
+          <span class="sun"></span>
+          <svg viewBox="0 0 360 180" preserveAspectRatio="none">
+            <path d="M0 150 C70 112 112 142 170 98 C224 58 282 92 360 46 L360 180 L0 180 Z" fill="#dfe8d7"/>
+            <path d="M0 158 C82 140 138 162 196 118 C248 78 300 108 360 82 L360 180 L0 180 Z" fill="#cbdabf"/>
+            <path d="M0 172 C96 150 150 176 218 132 C268 100 316 118 360 104 L360 180 L0 180 Z" fill="#aabd96"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="TextTalk assistant workspace">
+        <div class="workspace-heading">
+          <div>
+            <p class="section-kicker">Conversation</p>
+            <h2>How can I help?</h2>
+          </div>
+          <div class="live-indicator"><span></span> Live</div>
+        </div>
+
+        <section id="conversation" class="conversation" aria-live="polite">
+          <p class="empty" id="empty-hint">
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+            </span>
+            <strong>Start with a question</strong>
+            <span>Try “My card has not arrived”</span>
+          </p>
+        </section>
+
+        <div class="composer-area">
+          <p id="status" class="status" role="status"></p>
+          <form id="text-form" class="composer" autocomplete="off">
+            <input id="text-input" type="text" maxlength="500" placeholder="Ask about a card, payment or transfer" aria-label="Your question">
+            <button type="button" id="mic-btn" class="mic" aria-pressed="false" title="Click to start recording, click again to send">
+              <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V6A3.5 3.5 0 0 0 8.5 6v6a3.5 3.5 0 0 0 3.5 3.5Z"/>
+                <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/>
+              </svg>
+              <span class="mic-label">Speak</span>
+            </button>
+            <button type="submit" id="send-btn" class="send" aria-label="Send question">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4.5 14-3-5.5L5 12Z"/></svg>
+            </button>
+          </form>
+
+          <label class="speak-option">
+            <input type="checkbox" id="speak-toggle" checked>
+            <span class="checkmark" aria-hidden="true"></span>
+            <span>Speak the reply</span>
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

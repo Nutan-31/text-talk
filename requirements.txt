@@ -4,5 +4,9 @@ numpy
 joblib
 matplotlib
 faster-whisper
+av>=13,<19
 pyttsx3
 sounddevice
+fastapi
+uvicorn
+python-multipart

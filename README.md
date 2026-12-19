@@ -51,7 +51,13 @@ version that trained the model, or just re-run `train_models.py` on your machine
 - Queries are short: median 10 words, mean 12, but with a long tail (max 79; 4% over 30 words).
   Short text favours bag-of-n-gram models.
 
-### 2. Algorithm selection (5-fold CV on train only; test set used once at the end)
+### 2. Algorithm selection (model chosen by 5-fold CV on the training set; test set used for final reporting)
+
+> Honesty note: model *selection* used cross-validation only. However, the first training run wrapped
+> the model in a probability calibrator; after it scored about 0.3 points lower on the test set, the
+> final model was switched to plain Logistic Regression (which already outputs probabilities). So the
+> test set slightly influenced that final-model choice, and the 0.40 threshold below was also read off a
+> test-set table. A stricter protocol would set both on a separate validation split.
 
 | Model | CV accuracy | CV macro-F1 | Test accuracy | Test macro-F1 |
 |---|---|---|---|---|
@@ -119,3 +125,17 @@ answer as a miss, which is why it sits below the 91.5% figure.
 - The 77 reply templates are generic placeholders and make no claims about any real bank's policy.
 - The assistant is single-turn: no dialogue memory, no slot filling (for example, it will not ask
   "which card?"). The pipeline structure leaves room to add this.
+
+## Web frontend
+
+```bash
+python -m pip install -r requirements.txt
+python src/api.py            # then open http://127.0.0.1:8000
+```
+
+- `src/api.py` wraps the pipeline: `POST /ask` (typed text), `POST /ask-audio` (browser recording, needs Whisper),
+  `GET /health`. The reply is spoken by the browser, so no server-side text-to-speech is needed.
+- `frontend/` is plain HTML, CSS and JavaScript. Restyle `index.html` and `style.css` freely;
+  keep the element ids listed in `index.html` and leave `app.js` alone (see `frontend/COPILOT_PROMPT.md`).
+- Recording needs a browser with microphone support (Chrome or Edge) on `localhost`.
+- `python tests/test_api.py .` runs 20 API checks with a stand-in for Whisper.

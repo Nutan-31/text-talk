@@ -1,7 +1,8 @@
 """Step 2: Compare ML algorithms for intent classification, keep the best one.
 
 Model selection uses 5-fold cross-validation on the TRAIN set only.
-The TEST set is touched once, at the end, for the final numbers.
+The TEST set is used at the end for the reported numbers, the confidence-threshold
+table and the error analysis (so the 0.40 threshold is mildly test-informed).
 
 Usage: python3 -I src/train_models.py <data_dir> <out_dir>
 """

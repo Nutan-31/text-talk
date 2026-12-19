@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import wave
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -27,6 +28,35 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_MODEL = HERE.parent / "outputs" / "intent_model.joblib"
 DEFAULT_RESPONSES = HERE / "responses.json"
 SAMPLE_RATE = 16_000
+
+
+def wav_to_array(source) -> np.ndarray:
+    """Read a PCM WAV (file path or raw bytes) as float32 mono 16 kHz.
+
+    Uses only the standard library and numpy, so it does not depend on the PyAV/ffmpeg
+    decoder that faster-whisper otherwise uses for audio files (that decoder is the
+    part that breaks with some PyAV versions).
+    """
+    import io
+
+    handle = io.BytesIO(source) if isinstance(source, (bytes, bytearray)) else str(source)
+    with wave.open(handle, "rb") as w:
+        channels, width, rate = w.getnchannels(), w.getsampwidth(), w.getframerate()
+        raw = w.readframes(w.getnframes())
+    if width == 2:
+        x = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+    elif width == 1:
+        x = (np.frombuffer(raw, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
+    elif width == 4:
+        x = np.frombuffer(raw, dtype="<i4").astype(np.float32) / 2147483648.0
+    else:
+        raise ValueError(f"Unsupported WAV sample width: {width} bytes")
+    if channels > 1:
+        x = x[: len(x) // channels * channels].reshape(-1, channels).mean(axis=1)
+    if rate != SAMPLE_RATE and len(x):
+        positions = np.arange(int(len(x) * SAMPLE_RATE / rate)) * (rate / SAMPLE_RATE)
+        x = np.interp(positions, np.arange(len(x)), x)
+    return np.ascontiguousarray(x, dtype=np.float32)
 
 
 # --------------------------------------------------------------------------
@@ -42,6 +72,11 @@ class SpeechToText:
 
     def transcribe(self, audio) -> str:
         """`audio` is a path to an audio file or a float32 mono 16 kHz numpy array."""
+        if isinstance(audio, (str, Path)) and str(audio).lower().endswith(".wav"):
+            try:
+                audio = wav_to_array(audio)  # avoids the PyAV decoder for plain WAV files
+            except (wave.Error, EOFError, ValueError):
+                pass  # unusual WAV (for example float samples): let faster-whisper try
         segments, _ = self.model.transcribe(audio, language="en", beam_size=5,
                                             vad_filter=True)
         return " ".join(s.text.strip() for s in segments).strip()
